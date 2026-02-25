@@ -1,0 +1,313 @@
+<!-- ============================================================
+     EMC Client Search Portal — Squarespace Code Block
+     Paste this entire block into a Squarespace Code Block on
+     a password-protected page. Update the data section at the
+     top of the <script> tag to match each engagement.
+     ============================================================ -->
+
+<style>
+  .emc-portal * { box-sizing: border-box; font-family: inherit; }
+  .emc-portal { max-width: 860px; margin: 0 auto; padding: 20px 16px 48px; color: #111; }
+
+  /* Header */
+  .emc-header { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px;
+    padding: 20px 24px; display: flex; justify-content: space-between;
+    align-items: flex-start; flex-wrap: wrap; gap: 12px; margin-bottom: 32px; }
+  .emc-header-client { font-size: 13px; color: #6b7280; margin-bottom: 4px; }
+  .emc-header-role { font-size: 22px; font-weight: 700; color: #111; }
+  .emc-header-meta { font-size: 13px; color: #6b7280; text-align: right; line-height: 1.7; }
+  .emc-header-meta strong { color: #374151; }
+  .emc-header-contact { font-size: 12px; color: #6b7280; margin-top: 6px; }
+  .emc-header-contact a { color: #2563eb; text-decoration: none; }
+
+  /* Section labels */
+  .emc-section-title { font-size: 16px; font-weight: 700; color: #111;
+    margin: 0 0 14px; padding-bottom: 8px; border-bottom: 2px solid #f3f4f6; }
+
+  /* Candidate pipeline */
+  .emc-pipeline { margin-bottom: 32px; }
+  .emc-stages { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+  .emc-stage { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px;
+    padding: 14px 10px; flex: 1; min-width: 100px; text-align: center; }
+  .emc-stage-bubble { width: 48px; height: 48px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 700; color: #fff; margin: 0 auto 8px; }
+  .emc-stage-label { font-size: 11px; color: #6b7280; font-weight: 600; text-transform: uppercase; letter-spacing: .4px; }
+  .emc-bar { display: flex; height: 10px; border-radius: 99px; overflow: hidden; }
+  .emc-bar-seg { height: 100%; }
+  .emc-bar-note { font-size: 11px; color: #9ca3af; text-align: right; margin-top: 4px; }
+
+  /* Timeline */
+  .emc-timeline { margin-bottom: 32px; }
+  .emc-timeline-list { position: relative; padding-left: 0; list-style: none; margin: 0; }
+  .emc-timeline-list::before { content: ''; position: absolute; left: 15px; top: 16px;
+    bottom: 16px; width: 2px; background: #e5e7eb; }
+  .emc-timeline-item { display: flex; gap: 14px; margin-bottom: 14px; position: relative; }
+  .emc-dot { width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; position: relative; z-index: 1; margin-top: 2px; }
+  .emc-dot svg { width: 14px; height: 14px; }
+  .emc-phase-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px;
+    padding: 14px 16px; flex: 1; display: flex; justify-content: space-between;
+    align-items: flex-start; flex-wrap: wrap; gap: 8px; }
+  .emc-phase-name { font-size: 14px; font-weight: 700; color: #111; margin-bottom: 3px; }
+  .emc-phase-desc { font-size: 13px; color: #6b7280; }
+  .emc-phase-meta { text-align: right; flex-shrink: 0; }
+  .emc-badge { display: inline-block; font-size: 11px; font-weight: 600;
+    padding: 2px 9px; border-radius: 99px; color: #fff; margin-bottom: 4px; }
+  .emc-phase-weeks { font-size: 11px; color: #9ca3af; }
+
+  /* Meetings */
+  .emc-meetings { margin-bottom: 32px; }
+  .emc-meeting-card { background: #fff; border: 1px solid #e5e7eb;
+    border-radius: 10px; margin-bottom: 10px; overflow: hidden; }
+  .emc-meeting-header { display: flex; justify-content: space-between;
+    align-items: center; padding: 14px 16px; cursor: pointer; flex-wrap: wrap; gap: 8px; }
+  .emc-meeting-header:hover { background: #f9fafb; }
+  .emc-meeting-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .emc-type-badge { font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 99px; white-space: nowrap; }
+  .emc-meeting-title { font-size: 14px; font-weight: 600; color: #111; }
+  .emc-meeting-right { display: flex; align-items: center; gap: 12px; font-size: 13px; color: #6b7280; }
+  .emc-chevron { transition: transform .2s; font-size: 12px; color: #9ca3af; }
+  .emc-chevron.open { transform: rotate(180deg); }
+  .emc-meeting-body { display: none; padding: 0 16px 14px; border-top: 1px solid #f3f4f6; }
+  .emc-meeting-body.open { display: block; }
+  .emc-detail-label { font-size: 11px; font-weight: 700; color: #9ca3af;
+    text-transform: uppercase; letter-spacing: .5px; margin: 12px 0 4px; }
+  .emc-attendee { font-size: 13px; color: #374151; margin: 2px 0; }
+  .emc-attendee::before { content: '·  '; color: #9ca3af; }
+  .emc-notes { font-size: 13px; color: #6b7280; }
+
+  @media (max-width: 600px) {
+    .emc-meeting-right { flex-direction: column; align-items: flex-start; gap: 2px; }
+    .emc-header-meta { text-align: left; }
+    .emc-phase-meta { text-align: left; }
+  }
+</style>
+
+<div class="emc-portal" id="emcPortal"></div>
+
+<script>
+// ============================================================
+// EDIT THIS DATA SECTION FOR EACH ENGAGEMENT
+// ============================================================
+const PORTAL_DATA = {
+  engagement: {
+    clientName:    "EMC Corporation",
+    role:          "Chief Operating Officer",
+    startDate:     "February 3, 2026",
+    targetClose:   "April 18, 2026",
+    consultant:    "James Heartley",
+    email:         "james@heartleyleadership.com",
+  },
+
+  candidates: [
+    { label: "Identified",    count: 47, color: "#9ca3af" },
+    { label: "Under Review",  count: 22, color: "#60a5fa" },
+    { label: "Screened",      count: 14, color: "#818cf8" },
+    { label: "Interviewed",   count: 7,  color: "#7c3aed" },
+    { label: "Shortlisted",   count: 3,  color: "#10b981" },
+  ],
+
+  timeline: [
+    {
+      phase:       "Position Kickoff & Brief",
+      description: "Align on role requirements, culture fit criteria, and search strategy.",
+      weeks:       "Week 1 (Feb 3–7)",
+      status:      "completed",
+    },
+    {
+      phase:       "Research & Sourcing",
+      description: "Map the market, identify target organizations, and build a candidate long list.",
+      weeks:       "Weeks 2–3 (Feb 10–21)",
+      status:      "completed",
+    },
+    {
+      phase:       "Outreach & Screening",
+      description: "Engage candidates, conduct initial screens, and evaluate against criteria.",
+      weeks:       "Weeks 3–5 (Feb 18 – Mar 6)",
+      status:      "active",
+    },
+    {
+      phase:       "Candidate Presentation",
+      description: "Present shortlisted candidates with full profiles and our recommendation.",
+      weeks:       "Weeks 6–7 (Mar 9–20)",
+      status:      "upcoming",
+    },
+    {
+      phase:       "Client Interviews",
+      description: "Facilitate structured interviews between the client team and finalists.",
+      weeks:       "Weeks 8–9 (Mar 23 – Apr 3)",
+      status:      "upcoming",
+    },
+    {
+      phase:       "Offer & Close",
+      description: "Support offer structuring, negotiation, and candidate acceptance.",
+      weeks:       "Week 10 (Apr 7–18)",
+      status:      "upcoming",
+    },
+  ],
+
+  meetings: [
+    {
+      title:     "Search Progress Update",
+      date:      "Thursday, Feb 27, 2026",
+      time:      "10:00 – 10:45 AM ET",
+      type:      "call",
+      attendees: ["James Heartley", "Sarah Chen (EMC)", "Mark Okafor (EMC)"],
+      notes:     "Weekly check-in on outreach activity and candidate pipeline.",
+    },
+    {
+      title:     "Candidate Presentation – Shortlist of 3",
+      date:      "Tuesday, Mar 10, 2026",
+      time:      "2:00 – 3:30 PM ET",
+      type:      "presentation",
+      attendees: ["James Heartley", "EMC Executive Team"],
+      notes:     "Full profiles and written assessments will be shared 48 hours prior.",
+    },
+    {
+      title:     "First-Round Panel Interviews",
+      date:      "Wednesday, Mar 25, 2026",
+      time:      "9:00 AM – 12:00 PM ET",
+      type:      "interview",
+      attendees: ["EMC Board Members", "All 3 Finalists (individual sessions)"],
+      notes:     "60-minute structured interview per candidate. Interview guide provided in advance.",
+    },
+    {
+      title:     "Final Interview & Offer Debrief",
+      date:      "Friday, Apr 3, 2026",
+      time:      "1:00 – 3:00 PM ET",
+      type:      "debrief",
+      attendees: ["James Heartley", "EMC Executive Team"],
+      notes:     "Finalist selection, reference check status, and offer strategy.",
+    },
+  ],
+};
+// ============================================================
+
+const TYPE_STYLE = {
+  call:         { bg: "#dbeafe", color: "#1e40af", label: "Progress Call" },
+  presentation: { bg: "#ede9fe", color: "#5b21b6", label: "Candidate Presentation" },
+  interview:    { bg: "#fef3c7", color: "#92400e", label: "Interview" },
+  debrief:      { bg: "#d1fae5", color: "#065f46", label: "Debrief" },
+};
+
+const STATUS_STYLE = {
+  completed: { bg: "#10b981", label: "Completed" },
+  active:    { bg: "#3b82f6", label: "In Progress" },
+  upcoming:  { bg: "#d1d5db", label: "Upcoming" },
+};
+
+function checkIcon() {
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>`;
+}
+
+function render() {
+  const d = PORTAL_DATA;
+  const total = d.candidates[0].count;
+
+  // ---- Engagement header ----
+  const header = `
+    <div class="emc-header">
+      <div>
+        <div class="emc-header-client">${d.engagement.clientName}</div>
+        <div class="emc-header-role">${d.engagement.role}</div>
+        <div class="emc-header-contact">Consultant: <a href="mailto:${d.engagement.email}">${d.engagement.consultant}</a></div>
+      </div>
+      <div class="emc-header-meta">
+        <div><strong>Search Start:</strong> ${d.engagement.startDate}</div>
+        <div><strong>Target Close:</strong> ${d.engagement.targetClose}</div>
+      </div>
+    </div>`;
+
+  // ---- Candidate pipeline ----
+  const stages = d.candidates.map(s => `
+    <div class="emc-stage">
+      <div class="emc-stage-bubble" style="background:${s.color}">${s.count}</div>
+      <div class="emc-stage-label">${s.label}</div>
+    </div>`).join('');
+
+  const barSegs = d.candidates.map(s =>
+    `<div class="emc-bar-seg" style="width:${(s.count/total*100).toFixed(1)}%;background:${s.color}" title="${s.label}: ${s.count}"></div>`
+  ).join('');
+
+  const pipeline = `
+    <div class="emc-pipeline">
+      <div class="emc-section-title">Candidate Pipeline</div>
+      <div class="emc-stages">${stages}</div>
+      <div class="emc-bar">${barSegs}</div>
+      <div class="emc-bar-note">${total} candidates identified to date</div>
+    </div>`;
+
+  // ---- Timeline ----
+  const phases = d.timeline.map(p => {
+    const s = STATUS_STYLE[p.status];
+    const dot = p.status === 'completed'
+      ? `<div class="emc-dot" style="background:${s.bg}">${checkIcon()}</div>`
+      : p.status === 'active'
+        ? `<div class="emc-dot" style="background:${s.bg}"><div style="width:10px;height:10px;border-radius:50%;background:#fff;opacity:.9"></div></div>`
+        : `<div class="emc-dot" style="background:${s.bg}"><div style="width:10px;height:10px;border-radius:50%;background:#fff;opacity:.5"></div></div>`;
+    return `
+      <li class="emc-timeline-item">
+        ${dot}
+        <div class="emc-phase-card">
+          <div>
+            <div class="emc-phase-name">${p.phase}</div>
+            <div class="emc-phase-desc">${p.description}</div>
+          </div>
+          <div class="emc-phase-meta">
+            <div><span class="emc-badge" style="background:${s.bg}">${s.label}</span></div>
+            <div class="emc-phase-weeks">${p.weeks}</div>
+          </div>
+        </div>
+      </li>`;
+  }).join('');
+
+  const timeline = `
+    <div class="emc-timeline">
+      <div class="emc-section-title">Search Timeline</div>
+      <ul class="emc-timeline-list">${phases}</ul>
+    </div>`;
+
+  // ---- Meetings ----
+  const meetingCards = d.meetings.map((m, i) => {
+    const t = TYPE_STYLE[m.type] || TYPE_STYLE.call;
+    const attendeeList = m.attendees.map(a => `<div class="emc-attendee">${a}</div>`).join('');
+    return `
+      <div class="emc-meeting-card">
+        <div class="emc-meeting-header" onclick="emcToggle(${i})">
+          <div class="emc-meeting-left">
+            <span class="emc-type-badge" style="background:${t.bg};color:${t.color}">${t.label}</span>
+            <span class="emc-meeting-title">${m.title}</span>
+          </div>
+          <div class="emc-meeting-right">
+            <span>${m.date}</span>
+            <span>${m.time}</span>
+            <span class="emc-chevron" id="chevron-${i}">&#9660;</span>
+          </div>
+        </div>
+        <div class="emc-meeting-body" id="body-${i}">
+          <div class="emc-detail-label">Attendees</div>
+          ${attendeeList}
+          ${m.notes ? `<div class="emc-detail-label">Notes</div><div class="emc-notes">${m.notes}</div>` : ''}
+        </div>
+      </div>`;
+  }).join('');
+
+  const meetings = `
+    <div class="emc-meetings">
+      <div class="emc-section-title">Upcoming Meetings</div>
+      ${meetingCards}
+    </div>`;
+
+  document.getElementById('emcPortal').innerHTML = header + pipeline + timeline + meetings;
+}
+
+function emcToggle(i) {
+  const body    = document.getElementById('body-' + i);
+  const chevron = document.getElementById('chevron-' + i);
+  body.classList.toggle('open');
+  chevron.classList.toggle('open');
+}
+
+render();
+</script>
