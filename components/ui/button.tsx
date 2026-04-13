@@ -1,0 +1,1 @@
+export function Button({ children, className }) { return <button className={`bg-blue-600 px-4 py-2 rounded ${className}`}>{children}</button>; }
